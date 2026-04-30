@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Warform Tactics | 3D Battle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body class="battle-page">
+    <div class="page-shell battle-shell">
+      <header class="battle-header">
+        <div class="battle-header-left">
+          <a href="./index.html" class="brand-lockup">
+            <span class="brand-mark">Warform</span>
+            <strong>Tactics</strong>
+          </a>
+          <div class="battle-header-copy">
+            <p class="eyebrow">3D Battle</p>
+            <h1>Theater</h1>
+          </div>
+        </div>
+
+        <div class="battle-header-actions">
+          <a href="./menu.html" class="action-button compact secondary">Menu</a>
+        </div>
+      </header>
+
+      <main class="battle-layout">
+        <aside class="command-panel">
+          <div class="settings-tabs" role="tablist" aria-label="Battle panel">
+            <button
+              id="unitTabBtn"
+              class="settings-tab active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="unitTabPanel"
+              data-tab="unit"
+            >
+              Unit
+            </button>
+            <button
+              id="settingsTabBtn"
+              class="settings-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="settingsTabPanel"
+              data-tab="settings"
+            >
+              Setting
+            </button>
+          </div>
+
+          <div id="unitTabPanel" class="command-tab-panel active" role="tabpanel" aria-labelledby="unitTabBtn">
+            <section class="panel-block">
+              <div class="panel-heading">
+                <h2>Loadout</h2>
+              </div>
+              <div id="unitRoster" class="unit-roster"></div>
+            </section>
+
+            <section class="panel-block">
+              <div class="panel-heading">
+                <h2>Action</h2>
+              </div>
+              <div class="control-grid">
+                <button id="startBattleBtn" class="action-button primary">Start</button>
+                <button id="attackBtn" class="action-button attack-button">Serang</button>
+                <button id="resetPlacementBtn" class="action-button">Reset</button>
+                <button id="toggleCameraBtn" class="action-button">Reset Camera</button>
+              </div>
+            </section>
+
+            <section class="panel-block battle-data">
+              <button id="clearUnitsBtn" class="action-button">Clear</button>
+              <button id="randomizeEnemyBtn" class="action-button">Shuffle</button>
+              <button id="openHelpBtn" class="action-button">Help</button>
+              <ul id="intelList" class="intel-list"></ul>
+            </section>
+          </div>
+
+          <div
+            id="settingsTabPanel"
+            class="command-tab-panel"
+            role="tabpanel"
+            aria-labelledby="settingsTabBtn"
+            hidden
+          >
+            <section class="panel-block settings-panel">
+              <div class="panel-heading">
+                <h2>Mouse</h2>
+              </div>
+              <label class="setting-row" for="sensitivityRange">
+                <span>Sensitivity</span>
+                <output id="sensitivityValue" for="sensitivityRange">1.00x</output>
+              </label>
+              <input
+                id="sensitivityRange"
+                class="setting-range"
+                type="range"
+                min="0.35"
+                max="2.5"
+                step="0.05"
+                value="1"
+              />
+            </section>
+
+            <section class="panel-block settings-panel">
+              <div class="panel-heading">
+                <h2>Dot</h2>
+              </div>
+              <div class="dot-picker" role="radiogroup" aria-label="Bentuk dot">
+                <label class="dot-option">
+                  <input type="radio" name="aimShape" value="dot" />
+                  <span class="dot-preview dot-preview-dot"></span>
+                  <strong>Dot</strong>
+                </label>
+                <label class="dot-option">
+                  <input type="radio" name="aimShape" value="circle" checked />
+                  <span class="dot-preview dot-preview-circle"></span>
+                  <strong>Circle</strong>
+                </label>
+                <label class="dot-option">
+                  <input type="radio" name="aimShape" value="cross" />
+                  <span class="dot-preview dot-preview-cross"></span>
+                  <strong>Cross</strong>
+                </label>
+              </div>
+            </section>
+          </div>
+        </aside>
+
+        <section class="viewport-panel">
+          <div class="viewport-topbar">
+            <div class="legend">
+              <span class="legend-pill player">Zona Deployment</span>
+              <span class="legend-pill enemy">Zona Musuh</span>
+            </div>
+
+            <div class="battle-metrics">
+              <article class="metric-card compact-metric">
+                <span>Stage</span>
+                <strong id="scenarioName">Village Raid</strong>
+              </article>
+              <article class="metric-card compact-metric">
+                <span>Budget</span>
+                <strong id="budgetLabel">850</strong>
+              </article>
+              <article class="metric-card compact-metric">
+                <span>Status</span>
+                <strong id="battleStateLabel">Deployment</strong>
+              </article>
+            </div>
+
+            <div class="viewport-hud">
+              <div class="hud-card player">
+                <span>Pasukanmu</span>
+                <strong id="playerAliveLabel">0</strong>
+              </div>
+              <div class="hud-card enemy">
+                <span>Musuh</span>
+                <strong id="enemyAliveLabel">0</strong>
+              </div>
+              <div class="hud-card command">
+                <span>Unit Kendali</span>
+                <strong id="controlledUnitLabel">-</strong>
+              </div>
+              <div class="hud-speed">
+                <div>
+                  <span>Kamera</span>
+                  <strong id="cameraModeLabel">Deploy View</strong>
+                </div>
+                <select id="speedSelect">
+                  <option value="1">1x</option>
+                  <option value="1.5">1.5x</option>
+                  <option value="2">2x</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="viewport-frame">
+            <div id="battleViewport" class="battle-viewport" aria-label="Arena 3D"></div>
+
+            <div id="arenaOverlay" class="arena-overlay">
+              <div class="overlay-card">
+                <p id="overlayTag">3D Battlefield Ready</p>
+                <h2 id="overlayTitle">Village Raid</h2>
+                <p id="overlayCopy">Deploy unit di zona biru, lalu mulai.</p>
+                <button id="overlayButton" class="action-button primary">Masuk Arena</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="intel-panel">
+          <section class="panel-block">
+            <div class="panel-heading">
+              <h2>Scenario</h2>
+            </div>
+            <div id="scenarioDetails" class="scenario-details"></div>
+          </section>
+
+          <section class="panel-block">
+            <div class="panel-heading">
+              <h2>Battle Feed</h2>
+            </div>
+            <div id="battleFeed" class="battle-feed"></div>
+          </section>
+
+          <section class="panel-block compact">
+            <div class="panel-heading">
+              <h2>Objective</h2>
+            </div>
+            <p id="winCondition" class="win-condition"></p>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <div id="helpModal" class="modal-shell" aria-hidden="true">
+      <div class="modal-panel">
+        <div class="modal-top">
+          <div>
+            <p class="eyebrow">Command Guide</p>
+            <h2>How To Play</h2>
+          </div>
+          <button id="closeHelpBtn" class="modal-close" aria-label="Tutup bantuan">
+            x
+          </button>
+        </div>
+
+        <div class="modal-grid">
+          <article>
+            <strong>1. Deployment</strong>
+            <p>Pilih unit di panel kiri, lalu klik tanah di zona biru untuk menaruh pasukan.</p>
+          </article>
+          <article>
+            <strong>2. Camera</strong>
+            <p>Saat battle, klik arena lalu gerakkan mouse untuk mengarahkan kamera dari belakang unit. Tombol Reset Camera mengembalikan posisinya.</p>
+          </article>
+          <article>
+            <strong>3. Combat</strong>
+            <p>Mulai battle, pakai WASD untuk bergerak mengikuti arah kamera. Arahkan dot ke target dengan mouse, lalu tekan Serang saat cooldown penuh.</p>
+          </article>
+          <article>
+            <strong>4. Switch Unit</strong>
+            <p>Klik unit milikmu ketika battle berjalan untuk mengganti unit yang dikendalikan. Unit lain tetap menyerang otomatis.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./three-battle.js"></script>
+  </body>
+</html>

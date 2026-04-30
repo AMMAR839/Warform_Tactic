@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Warform Tactics | Classic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="game-page classic-page">
+    <div class="page-shell">
+      <header class="mode-topbar">
+        <a href="./index.html" class="brand-lockup">
+          <span class="brand-mark">Warform</span>
+          <strong>Tactics</strong>
+        </a>
+        <div class="mode-switch">
+          <a href="./menu.html" class="action-button compact secondary">Menu</a>
+          <a href="./features.html" class="action-button compact secondary">Fitur</a>
+          <a href="./game.html" class="action-button compact">Mode 3D</a>
+          <a href="./index.html" class="action-button compact secondary">Halaman Awal</a>
+        </div>
+      </header>
+
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Classic Canvas Sandbox</p>
+          <h1>Warform Tactics</h1>
+          <p class="hero-copy">
+            Ini versi classic yang ringan. Kalau mau pengalaman utama yang lebih
+            modern, buka mode 3D dari tombol di atas.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span>Scenario</span>
+            <strong id="scenarioName">Village Raid</strong>
+          </div>
+          <div class="stat-card">
+            <span>Budget</span>
+            <strong id="budgetLabel">850</strong>
+          </div>
+          <div class="stat-card">
+            <span>Status</span>
+            <strong id="battleStateLabel">Deployment</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <aside class="panel left-panel">
+          <section class="panel-block">
+            <div class="panel-heading">
+              <h2>Rekrut Pasukan</h2>
+              <p>Pilih unit lalu klik area biru di arena.</p>
+            </div>
+            <div id="unitRoster" class="unit-roster"></div>
+          </section>
+
+          <section class="panel-block">
+            <div class="panel-heading">
+              <h2>Kontrol</h2>
+            </div>
+            <div class="control-grid">
+              <button id="startBattleBtn" class="action-button primary">
+                Mulai Battle
+              </button>
+              <button id="resetPlacementBtn" class="action-button">
+                Reset Formasi
+              </button>
+              <button id="clearUnitsBtn" class="action-button">
+                Hapus Pasukan
+              </button>
+              <button id="randomizeEnemyBtn" class="action-button">
+                Acak Musuh
+              </button>
+            </div>
+            <p class="hint">
+              Klik unit sendiri saat deployment untuk menariknya kembali. Tekan
+              <kbd>1</kbd>-<kbd>4</kbd> untuk ganti unit dan <kbd>Space</kbd>
+              untuk mulai.
+            </p>
+          </section>
+
+          <section class="panel-block">
+            <div class="panel-heading">
+              <h2>Battle Intel</h2>
+            </div>
+            <ul id="intelList" class="intel-list"></ul>
+          </section>
+        </aside>
+
+        <section class="arena-shell">
+          <div class="arena-toolbar">
+            <div class="legend">
+              <span class="legend-pill player">Zona Kamu</span>
+              <span class="legend-pill enemy">Zona Musuh</span>
+            </div>
+            <div class="speed-tools">
+              <label for="speedSelect">Kecepatan</label>
+              <select id="speedSelect">
+                <option value="1">1x</option>
+                <option value="1.5">1.5x</option>
+                <option value="2">2x</option>
+              </select>
+            </div>
+          </div>
+          <div class="canvas-frame">
+            <canvas
+              id="battlefield"
+              width="1200"
+              height="720"
+              aria-label="Arena pertempuran"
+            ></canvas>
+            <div id="arenaOverlay" class="arena-overlay">
+              <div class="overlay-card">
+                <p id="overlayTag">Scenario Ready</p>
+                <h2 id="overlayTitle">Village Raid</h2>
+                <p id="overlayCopy">
+                  Taruh pasukanmu di sisi kiri, lalu mulai simulasi.
+                </p>
+                <button id="overlayButton" class="action-button primary">
+                  Siap Tempur
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel right-panel">
+          <section class="panel-block">
+            <div class="panel-heading">
+              <h2>Scenario</h2>
+            </div>
+            <div id="scenarioDetails" class="scenario-details"></div>
+          </section>
+
+          <section class="panel-block">
+            <div class="panel-heading">
+              <h2>Battle Feed</h2>
+            </div>
+            <div id="battleFeed" class="battle-feed"></div>
+          </section>
+
+          <section class="panel-block compact">
+            <div class="panel-heading">
+              <h2>Win Condition</h2>
+            </div>
+            <p id="winCondition" class="win-condition"></p>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
